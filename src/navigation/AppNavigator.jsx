@@ -8,13 +8,13 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigationContainer } from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { HomeScreen, RecipeDetailScreen, FavoritesScreen } from '../screens';
+import { HomeScreen, RecipeDetailScreen, FavoritesScreen, SettingsScreen } from '../screens';
 import { Colors } from '../config/colors';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 
-// Bottom Tab Navigator for Home and Favorites
+// Bottom Tab Navigator for Home, Favorites, and Settings
 const TabNavigator = () => {
   return (
     <Tab.Navigator
@@ -53,6 +53,16 @@ const TabNavigator = () => {
           tabBarLabel: 'Favorites',
           tabBarIcon: ({ color, size }) => (
             <Icon name="heart" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="SettingsTab"
+        component={SettingsScreen}
+        options={{
+          tabBarLabel: 'Settings',
+          tabBarIcon: ({ color, size }) => (
+            <Icon name="cog" size={size} color={color} />
           ),
         }}
       />
